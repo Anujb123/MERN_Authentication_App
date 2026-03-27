@@ -1,59 +1,257 @@
-<h1 align="center">Advanced Auth Tutorial 🔒 </h1>
+# 🔐 MERN Authentication App
 
-![Demo App](/frontend/public/screenshot-for-readme.png)
+A full-stack authentication system built using the MERN stack (MongoDB, Express.js, React.js, Node.js).
+This application provides secure authentication with JWT, password hashing, and protected routes.
 
-[Video Tutorial on Youtube](https://youtu.be/pmvEgZC55Cg)
+## 🌐 Live Demo
 
-About This Course:
+[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-Click_Here-blue?style=for-the-badge)](https://mern-authentication-app-zes0.onrender.com)
+---
 
--   🔧 Backend Setup
--   🗄️ Database Setup
--   🔐 Signup Endpoint
--   📧 Sending Verify Account Email
--   🔍 Verify Email Endpoint
--   📄 Building a Welcome Email Template
--   🚪 Logout Endpoint
--   🔑 Login Endpoint
--   🔄 Forgot Password Endpoint
--   🔁 Reset Password Endpoint
--   ✔️ Check Auth Endpoint
--   🌐 Frontend Setup
--   📋 Signup Page UI
--   🔓 Login Page UI
--   ✅ Email Verification Page UI
--   📤 Implementing Signup
--   📧 Implementing Email Verification
--   🔒 Protecting Our Routes
--   🔑 Implementing Login
--   🏠 Dashboard Page
--   🔄 Implementing Forgot Password
--   🚀 Super Detailed Deployment
--   ✅ This is a lot of work. Support my work by subscribing to the [Channel](https://www.youtube.com/@asaprogrammer_)
+## 🚀 Features
 
-### Setup .env file
+* User Registration & Login
+* Secure Password Hashing (bcrypt)
+* JWT Authentication
+* Protected Routes (Frontend + Backend)
+* Persistent Login using Tokens
+* Logout Functionality
+* Clean & Responsive UI
+
+---
+
+## 🛠️ Tech Stack
+
+### Frontend
+
+* React.js
+* Axios
+* React Router DOM
+
+### Backend
+
+* Node.js
+* Express.js
+* MongoDB (Mongoose)
+
+### Security
+
+* JSON Web Token (JWT)
+* bcryptjs
+* cookie-parser
+* dotenv
+
+---
+
+## 📦 Dependencies Installation
+
+### Clone the Repository
 
 ```bash
-MONGO_URI=your_mongo_uri
+git clone https://github.com/Anujb123/MERN_Authentication_App.git
+cd MERN_Authentication_App
+```
+
+---
+
+### Install Backend Dependencies
+
+```bash
+cd server
+npm install express mongoose dotenv cors bcryptjs jsonwebtoken cookie-parser nodemon
+```
+
+---
+
+### Install Frontend Dependencies
+
+```bash
+cd client
+npm install axios react-router-dom
+```
+
+---
+
+## ⚙️ Environment Variables Setup
+
+Create a `.env` file inside the **server** folder:
+
+```env
 PORT=5000
-JWT_SECRET=your_secret_key
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_super_secret_key
 NODE_ENV=development
-
-MAILTRAP_TOKEN=your_mailtrap_token
-MAILTRAP_ENDPOINT=https://send.api.mailtrap.io/
-
-CLIENT_URL= http://localhost:5173
 ```
 
-### Run this app locally
+---
 
-```shell
-npm run build
+## ▶️ Run the Application
+
+### Start Backend Server
+
+```bash
+cd server
+npm run dev
 ```
 
-### Start the app
+or (if no script configured):
 
-```shell
-npm run start
+```bash
+npx nodemon index.js
 ```
 
-### I'll see you in the next one! 🚀
+---
+
+### Start Frontend
+
+```bash
+cd client
+npm start
+```
+
+---
+
+## 📡 API Endpoints
+
+### 🔑 Authentication Routes
+
+#### Register User
+
+```http
+POST /api/auth/register
+```
+
+**Body:**
+
+```json
+{
+  "name": "Anuj",
+  "email": "anuj@example.com",
+  "password": "123456"
+}
+```
+
+---
+
+#### Login User
+
+```http
+POST /api/auth/login
+```
+
+**Body:**
+
+```json
+{
+  "email": "anuj@example.com",
+  "password": "123456"
+}
+```
+
+---
+
+#### Get User Profile (Protected)
+
+```http
+GET /api/auth/profile
+```
+
+**Headers:**
+
+```json
+Authorization: Bearer <token>
+```
+
+---
+
+#### Logout User
+
+```http
+POST /api/auth/logout
+```
+
+---
+
+## 📂 Project Structure
+
+```
+MERN_Authentication_App/
+│
+├── client/                # React Frontend
+│   ├── src/
+│   └── public/
+│
+├── server/                # Node/Express Backend
+│   ├── controllers/
+│   ├── models/
+│   ├── routes/
+│   ├── middleware/
+│   └── index.js
+│
+├── .env
+├── package.json
+└── README.md
+```
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome!
+
+### Steps to Contribute:
+
+1. Fork the repository
+2. Clone your fork
+
+   ```bash
+   git clone https://github.com/your-username/MERN_Authentication_App.git
+   ```
+3. Create a new branch
+
+   ```bash
+   git checkout -b feature/your-feature-name
+   ```
+4. Make your changes
+5. Commit your changes
+
+   ```bash
+   git commit -m "Add your message"
+   ```
+6. Push to GitHub
+
+   ```bash
+   git push origin feature/your-feature-name
+   ```
+7. Create a Pull Request
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+```txt
+MIT License
+
+Copyright (c) 2026 Anuj Bansal
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files...
+```
+
+---
+
+## 👨‍💻 Author
+
+**Anuj Bansal**
+
+* GitHub: https://github.com/Anujb123
+
+---
+
+## ⭐ Support
+
+If you found this project helpful, please give it a ⭐ on GitHub!
+
+---
